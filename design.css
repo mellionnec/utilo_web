@@ -39,9 +39,11 @@ body {
 .aurora {
   position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(38% 34% at 18% 12%, color-mix(in srgb, var(--teal) 24%, transparent), transparent 70%),
-    radial-gradient(34% 30% at 84% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(30% 28% at 70% 78%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 70%);
+    radial-gradient(38% 34% at 18% 12%, color-mix(in srgb, var(--teal) 26%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 84% 8%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    radial-gradient(26% 24% at 45% 30%, color-mix(in srgb, #8b7cf6 14%, transparent), transparent 70%),
+    radial-gradient(24% 22% at 12% 82%, color-mix(in srgb, #f27eb4 12%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 70% 78%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%);
   filter: blur(40px);
   animation: drift 24s ease-in-out infinite alternate;
 }
@@ -93,7 +95,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
   font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 700; letter-spacing: -.035em;
   line-height: 1.06; margin: 22px 0 18px; text-wrap: balance;
 }
-.hl { position: relative; white-space: nowrap; }
+.hl { position: relative; white-space: nowrap; background: linear-gradient(92deg, var(--teal), #5aa9ff 45%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hl::after {
   content: ""; position: absolute; left: -.06em; right: -.06em; bottom: .06em; height: .38em;
   background: var(--accent); z-index: -1; border-radius: 4px;
@@ -136,6 +138,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .chips::-webkit-scrollbar { display: none; }
+/* les pastilles de thème passent à la ligne : plus de libellé tronqué à droite */
+#themeChips { flex-wrap: wrap; overflow-x: visible; }
 .chips.small { margin-top: 8px; }
 .toolbar-row { display: flex; justify-content: center; }
 .toolbar-row .chips { flex-wrap: wrap; justify-content: center; overflow: visible; }
@@ -150,7 +154,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
   transition: transform .18s, border-color .18s, color .18s, background .18s;
 }
 .chip:hover { transform: translateY(-1px); color: var(--ink); }
-.chip.active { background: var(--ink-brand); border-color: var(--ink-brand); color: #fff; }
+.chip.active { background: color-mix(in srgb, var(--chipc, var(--ink-brand)) 16%, var(--card)); border-color: var(--chipc, var(--ink-brand)); color: var(--chipc, #fff); font-weight: 600; }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
 .chip .count { font-size: .76rem; color: inherit; opacity: .55; }
 
@@ -169,21 +173,24 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 .card.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
 .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; outline: none; }
 .card::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 3px 3px 0 0;
-  background: var(--dotc, var(--teal)); opacity: 0; transition: opacity .25s;
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, var(--dotc, var(--teal)), color-mix(in srgb, var(--dotc, var(--teal)) 55%, var(--accent)));
+  opacity: .85; transition: opacity .25s;
 }
 .card:hover::before, .card:focus-visible::before { opacity: 1; }
 
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-theme { display: inline-flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+.card-theme { display: inline-flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 600; color: color-mix(in srgb, var(--dotc, var(--ink-2)) 70%, var(--ink)); }
 .card-theme .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dotc, var(--teal)); flex: none; }
 .niveau { flex: none; font-size: .72rem; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.niveau.n1 { color: #2f9e63; border-color: color-mix(in srgb, #2f9e63 40%, transparent); background: color-mix(in srgb, #2f9e63 10%, transparent); }
+.niveau.n2 { color: #c77a1c; border-color: color-mix(in srgb, #c77a1c 40%, transparent); background: color-mix(in srgb, #c77a1c 10%, transparent); }
+.niveau.n3 { color: #d64545; border-color: color-mix(in srgb, #d64545 40%, transparent); background: color-mix(in srgb, #d64545 10%, transparent); }
+html.dark .niveau.n1 { color: #6fd3a0; } html.dark .niveau.n2 { color: #ffb95e; } html.dark .niveau.n3 { color: #ff8a8a; }
 .card h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
 .card p { font-size: .88rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
-.tag { font-size: .74rem; color: var(--ink-2); background: color-mix(in srgb, var(--ink-brand) 6%, transparent); border-radius: 8px; padding: 3px 9px; }
-.tag.teal { background: color-mix(in srgb, var(--teal) 15%, transparent); }
-.tag.yellow { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.tag { font-size: .74rem; color: color-mix(in srgb, var(--dotc, var(--ink-2)) 75%, var(--ink)); background: color-mix(in srgb, var(--dotc, var(--ink-brand)) 13%, transparent); border-radius: 8px; padding: 3px 9px; }
 .meta-ic { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; color: var(--ink-3); margin-right: 10px; }
 
 .empty { text-align: center; color: var(--ink-2); padding: 60px 0; font-size: 1rem; }

@@ -7,7 +7,24 @@
   const search = $("#search");
   const state = { theme: "", niveau: "", part: "", q: "" };
   const ACCENT = { teal: "#3ec7c5", yellow: "#ffc433", ink: "#3d3e40" };
-  const accentOf = (t) => ACCENT[(THEMES[t] && THEMES[t].accent) || "teal"];
+  /* Palette élargie : une couleur propre à chaque thème */
+  const THEME_COLORS = {
+    se_rencontrer_differement: "#4f9cf9",
+    federer_une_equipe: "#ffc433",
+    reveiller_un_groupe: "#ff7a59",
+    se_reunir_autrement: "#4fb286",
+    s_exprimer: "#f27eb4",
+    s_ameliorer_collectivement: "#8b7cf6",
+    p_reparer_une_collaboration: "#45c4b0",
+    explorer_le_projet_en_amont: "#5aa9ff",
+    se_projeter_planifier: "#f2a03d",
+    comprendre_les_beneficiaires: "#e8617c",
+    trouver_de_nouvelles_idees: "#ffd93d",
+    passer_de_l_idee_au_concret: "#ff9838",
+    tester_ses_hypoteses: "#3ec7c5",
+    decider: "#7a5cf0"
+  };
+  const accentOf = (t) => THEME_COLORS[t] || ACCENT[(THEMES[t] && THEMES[t].accent) || "teal"];
 
   /* ---------- mode sombre ---------- */
   const root = document.documentElement;
@@ -23,6 +40,7 @@
   const mkChip = (label, value, dot) => {
     const b = document.createElement("button");
     b.className = "chip"; b.dataset.theme = value;
+    if (dot) b.style.setProperty("--chipc", dot);
     b.innerHTML = (dot ? `<span class="dot" style="background:${dot}"></span>` : "") + label;
     b.addEventListener("click", () => { state.theme = state.theme === value ? "" : value; renderChips(); apply(); });
     return b;
@@ -84,12 +102,12 @@
     c.innerHTML = `
       <div class="card-top">
         <span class="card-theme"><span class="dot"></span>${t.emoji ? t.emoji + " " : ""}${t.label}</span>
-        <span class="niveau">${f.niveauLabel || ""}</span>
+        <span class="niveau n${f.niveau || ""}">${f.niveauLabel || ""}</span>
       </div>
       <h3>${f.titre}</h3>
       <p>${(f.description || "").replace(/<[^>]+>/g, " ").slice(0, 160)}</p>
       <div class="card-meta">
-        ${(f.actions || []).slice(0, 3).map((a, i) => `<span class="tag ${i === 1 ? "yellow" : i === 2 ? "teal" : ""}">${a}</span>`).join("")}
+        ${(f.actions || []).slice(0, 3).map((a) => `<span class="tag">${a}</span>`).join("")}
       </div>
       <div class="card-meta">
         <span class="meta-ic">⏱ ${f.duree || "?"}</span>
